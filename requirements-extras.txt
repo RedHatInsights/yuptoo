@@ -24,9 +24,9 @@ packaging==25.0 \
     # via
     #   pipenv
     #   virtualenv
-pipenv==2025.0.3 \
-    --hash=sha256:87370bedcf0ff66d226af07ca341ae94afcc08fed90d57ad9fea9ffd44ced4d3 \
-    --hash=sha256:f0a67aa928824e61003d52acea72a94b180800019f03d38a311966f6330bc8d1
+pipenv==2026.14.1 \
+    --hash=sha256:185696dc0d3b4005f2ed43b7204c873f511ef320a8680124de0389a8fe97c548 \
+    --hash=sha256:6eaeeb10ae7f00cd271f52296e4ce27ca5b3a7330aa09abd7a6667c95f9b4329
     # via -r requirements-build.in
 platformdirs==4.3.8 \
     --hash=sha256:3d512d96e16bcb959a814c9f348431070822a6496326a4be0911c40b5a74c2bc \
