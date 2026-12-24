@@ -9,8 +9,11 @@ FROM registry.access.redhat.com/ubi9/ubi-minimal:9.8-1790074235
 
 
 # Install dependencies, including runtime libraries
+# Drop the RPM setuptools: it has no pip RECORD file, so the locked
+# setuptools cannot be installed over it (uninstall-no-record-file)
 RUN microdnf install --setopt=tsflags=nodocs -y python3.11 python3.11-pip python3.11-devel which gcc gcc-c++ make zlib zlib-devel openssl-libs openssl-devel libzstd libzstd-devel zip && \
     microdnf upgrade -y && \
+    microdnf remove -y python3.11-setuptools && \
     microdnf clean all
 
 ENV APP_ROOT=/opt/app-root

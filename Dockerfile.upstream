@@ -1,7 +1,10 @@
 FROM registry.access.redhat.com/ubi9/ubi-minimal:latest
 
+# Drop the RPM setuptools: it has no pip RECORD file, so the locked
+# setuptools cannot be installed over it (uninstall-no-record-file)
 RUN microdnf install --setopt=tsflags=nodocs -y python3.11 python3.11-pip which && \
     microdnf upgrade -y && \
+    microdnf remove -y python3.11-setuptools && \
     microdnf clean all
 
 ENV APP_ROOT=/opt/app-root
